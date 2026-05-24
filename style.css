@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffeef2;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+/* Định hình và tạo hình trái tim bằng CSS */
+.heart-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: #ff4d6d;
+    transform: rotate(-45deg);
+    transition: all 0.5s ease;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: #ff4d6d;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -50px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 50px;
+}
+
+/* Hiệu ứng trái tim đập liên tục */
+.beating {
+    animation: beat 0.6s infinite alternate;
+}
+
+@keyframes beat {
+    0% { transform: rotate(-45deg) scale(1); }
+    100% { transform: rotate(-45deg) scale(1.15); }
+}
+
+/* Hiệu ứng khi trái tim vỡ nát */
+.broken {
+    background-color: #555 !important;
+    animation: breakHeart 0.8s forwards;
+}
+
+.broken::before, .broken::after {
+    background-color: #555 !important;
+}
+
+@keyframes breakHeart {
+    0% { transform: rotate(-45deg) scale(1); opacity: 1; }
+    50% { transform: rotate(-45deg) scale(0.8) translateY(20px); clip-path: polygon(0% 0%, 50% 0%, 40% 100%, 0% 100%); }
+    100% { transform: rotate(-35deg) scale(0.5) translateY(150px); opacity: 0; }
+}
+
+/* Chữ I Love U ẩn mặc định, căn giữa trái tim */
+.love-text {
+    position: absolute;
+    z-index: 10;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none; /* Không cho người dùng bôi đen chữ */
+}
+
+.love-text.show {
+    opacity: 1;
+    transform: scale(1.2);
+    text-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Thiết kế các nút bấm */
+.buttons {
+    display: flex;
+    gap: 30px;
+}
+
+button {
+    padding: 12px 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+}
+
+#btn-yes {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#btn-yes:hover {
+    background-color: #ff758f;
+    transform: scale(1.1);
+}
+
+#btn-no {
+    background-color: #6c757d;
+    color: white;
+}
